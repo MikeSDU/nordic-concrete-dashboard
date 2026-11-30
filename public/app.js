@@ -18,7 +18,7 @@ async function load(refresh=false){
     const response=await fetch('/api/dashboard?'+params);const body=await response.json();if(!response.ok)throw new Error(body.error);
     data=body;render();$('#content').hidden=false;
     $('#status').textContent=`${data.source} · Read ${new Date(data.readAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})} · ${data.transactions.length} transactions this month`;
-  }catch(e){$('#error').textContent=e.message;$('#error').hidden=false;$('#status').textContent=data?'Refresh failed. The previous figures remain visible; they have not been updated.':'No data loaded. Connect the private Google Sheet in the server settings.';}
+  }catch(e){if(data)$('#month').value=data.month;$('#error').textContent=e.message;$('#error').hidden=false;$('#status').textContent=data?'Refresh failed. The previous figures remain visible; they have not been updated.':'No data loaded. Connect the private Google Sheet in the server settings.';}
   finally{busy=false;$('#refresh').disabled=false;$('#month').disabled=!data;document.querySelectorAll('.explain').forEach(b=>b.disabled=!data?.aiEnabled);}
 }
 $('#refresh').addEventListener('click',()=>load(true));$('#month').addEventListener('change',()=>load(false));
@@ -56,13 +56,15 @@ function render(){
   $('#variance-chart').innerHTML=bars(data.rows.map(r=>({label:r.category,amount:r.variance})).sort((a,b)=>b.amount-a.amount));
   $('#production-context').innerHTML=metrics([['Actual output',qty(data.production.actual)+' m³'],['Budget output',qty(data.production.budget)+' m³'],['Volume variance',pct(data.production.variancePct)],['Actual costs per m³',data.production.actual?money(data.totals.actual/data.production.actual)+' DKK':'n/a']]);
   const opts=data.rows.map(r=>`<option value="${escape(r.category)}">${escape(r.category)}</option>`).join('');$('#category-filter').innerHTML='<option value="">All categories</option>'+opts;$('#ai-category').innerHTML=opts;
-  $('#ai-totals').textContent='No explanation generated.';$('#ai-evidence').textContent='No explanation generated.';
+  resetExplanations();
   $('#ai-status').textContent=data.aiEnabled?'Drafts require your review. Only the selected case records are sent to the configured AI service.':'AI is not connected yet. The dashboard calculations work independently; connect an AI service on the server to enable explanations.';
   renderTransactions();$('#notes').innerHTML=data.notes.map(n=>`<div class="note"><small>${escape(n.note_id)} · ${escape(n.document_id)}</small><strong>${escape(n.topic)}</strong><p>${escape(n.observation)}</p></div>`).join('');
   renderElectricity();setView(view);
 }
 function renderTransactions(){const category=$('#category-filter').value;const rows=data.transactions.filter(r=>!category||r.category===category);$('#transactions').innerHTML=table(['Date / ID','Account / Category','Description','Net DKK','Evidence'],rows.map(r=>`<tr><td>${escape(r.posting_date)}<br><small>${escape(r.transaction_id)}</small></td><td>${escape(r.account_code)}<br>${escape(r.category)}</td><td>${escape(r.description)}</td><td class="num">${precise(r.amount_dkk)}</td><td>${escape(r.support_document_id||'Not supplied')}</td></tr>`).join(''));}
 $('#category-filter').addEventListener('change',renderTransactions);
+function resetExplanations(){for(const mode of ['totals','evidence'])$('#ai-'+mode).textContent='No explanation generated.';}
+$('#ai-category').addEventListener('change',resetExplanations);
 function renderElectricity(){
   const e=data.electricity;$('#electricity-content').hidden=!e;$('#electricity-message').hidden=!data.electricityError&&!data.priceInfo?.fallback;
   $('#electricity-message').textContent=data.electricityError??(data.priceInfo?.reason+' Source: saved reference, not a successful live API response.');
@@ -76,8 +78,8 @@ function renderElectricity(){
 }
 document.querySelectorAll('.explain').forEach(b=>b.addEventListener('click',async()=>{
   if(aiBusy||busy)return;aiBusy=true;const mode=b.dataset.mode;const target=$('#ai-'+mode);target.textContent='Generating a draft…';document.querySelectorAll('.explain').forEach(x=>x.disabled=true);
-  $('#month').disabled=true;$('#refresh').disabled=true;
-  try{const response=await fetch('/api/explain',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({month:data.month,category:$('#ai-category').value,mode})});const result=await response.json();if(!response.ok)throw new Error(result.error);target.textContent=result.text+`\n\n${result.category} · ${monthName(result.month)} · ${result.model} · ${new Date(result.generatedAt).toLocaleString('en-GB')}`;}catch(e){target.textContent=e.message;}finally{aiBusy=false;$('#month').disabled=false;$('#refresh').disabled=false;document.querySelectorAll('.explain').forEach(x=>x.disabled=!data.aiEnabled);}
+  $('#month').disabled=true;$('#refresh').disabled=true;$('#ai-category').disabled=true;
+  try{const response=await fetch('/api/explain',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({month:data.month,category:$('#ai-category').value,mode})});const result=await response.json();if(!response.ok)throw new Error(result.error);target.textContent=result.text+`\n\n${result.category} · ${monthName(result.month)} · ${result.model} · ${new Date(result.generatedAt).toLocaleString('en-GB')}`;}catch(e){target.textContent=e.message;}finally{aiBusy=false;$('#month').disabled=false;$('#refresh').disabled=false;$('#ai-category').disabled=false;document.querySelectorAll('.explain').forEach(x=>x.disabled=!data.aiEnabled);}
 }));
 $('#download').addEventListener('click',()=>{const rows=[['Month','Category','Actual DKK','Budget DKK','Variance DKK','Variance %'],...data.rows.map(r=>[data.month,r.category,r.actual,r.budget,r.variance,r.variancePct??'n/a'])];const text=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=`nordic-concrete-${data.month}.csv`;a.click();URL.revokeObjectURL(url);});
 load();
