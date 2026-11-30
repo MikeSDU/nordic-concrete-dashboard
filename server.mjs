@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ROOT,loadData,electricityPrices,DataError} from './lib/data.mjs';
 import {buildSummary,electricityAnalysis} from './lib/analysis.mjs';
-import {AI_INSTRUCTIONS,reviewExplanation} from './lib/ai.mjs';
+import {AI_INSTRUCTIONS,reviewExplanation,composeExplanation} from './lib/ai.mjs';
 
 const PORT=Number(process.env.PORT||3000);
 const cache=new Map(),pending=new Map(),limits=new Map();let aiUsed=0,aiDay='';
@@ -80,7 +80,7 @@ async function aiExplanation(input,ip){
     throw new DataError(`${explanation} (Google HTTP ${response.status}.)`,502);
   }
   const result=await response.json();
-  const text=reviewExplanation(result.candidates?.[0]);
+  const text=composeExplanation(reviewExplanation(result.candidates?.[0]),context);
   return {text,mode:input.mode,month:data.month,category:category.category,generatedAt:new Date().toISOString(),model:process.env.GEMINI_MODEL};
 }
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
