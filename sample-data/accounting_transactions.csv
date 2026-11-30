@@ -1,0 +1,84 @@
+﻿transaction_id,posting_date,accounting_month,account_code,document_reference,description,amount_dkk,entry_type,related_transaction_id,support_document_id
+TX-0001,2025-01-07,2025-01,4000,ISS-01-1-1,"Inventory issue: cement consumption, batch period 1",158732.28,Expense,,
+TX-0002,2025-01-14,2025-01,4000,ISS-01-1-2,"Inventory issue: cement consumption, batch period 2",168127.49,Expense,,
+TX-0003,2025-01-21,2025-01,4000,ISS-01-1-3,"Inventory issue: cement consumption, batch period 3",143749.34,Expense,,
+TX-0004,2025-01-31,2025-01,4000,ISS-01-1-4,"Inventory issue: cement consumption, batch period 4",150390.89,Expense,,
+TX-0005,2025-01-07,2025-01,4010,ISS-01-2-1,"Inventory issue: aggregate consumption, batch period 1",77152.63,Expense,,
+TX-0006,2025-01-14,2025-01,4010,ISS-01-2-2,"Inventory issue: aggregate consumption, batch period 2",80750.35,Expense,,
+TX-0007,2025-01-21,2025-01,4010,ISS-01-2-3,"Inventory issue: aggregate consumption, batch period 3",91024.43,Expense,,
+TX-0008,2025-01-31,2025-01,4010,ISS-01-2-4,"Inventory issue: aggregate consumption, batch period 4",89472.59,Expense,,
+TX-0009,2025-01-07,2025-01,4020,ISS-01-3-1,"Inventory issue: reinforcement consumption, batch period 1",111149.76,Expense,,
+TX-0010,2025-01-14,2025-01,4020,ISS-01-3-2,"Inventory issue: reinforcement consumption, batch period 2",103308.95,Expense,,
+TX-0011,2025-01-21,2025-01,4020,ISS-01-3-3,"Inventory issue: reinforcement consumption, batch period 3",109760.56,Expense,,
+TX-0012,2025-01-31,2025-01,4020,ISS-01-3-4,"Inventory issue: reinforcement consumption, batch period 4",111380.73,Expense,,
+TX-0013,2025-01-07,2025-01,4030,ISS-01-4-1,"Inventory issue: admixture consumption, batch period 1",19363.95,Expense,,
+TX-0014,2025-01-14,2025-01,4030,ISS-01-4-2,"Inventory issue: admixture consumption, batch period 2",18324.39,Expense,,
+TX-0015,2025-01-21,2025-01,4030,ISS-01-4-3,"Inventory issue: admixture consumption, batch period 3",22108.33,Expense,,
+TX-0016,2025-01-31,2025-01,4030,ISS-01-4-4,"Inventory issue: admixture consumption, batch period 4",19403.33,Expense,,
+TX-0017,2025-01-15,2025-01,5000,PAY-01-1,Regular production payroll,260700.00,Expense,,
+TX-0018,2025-01-31,2025-01,5000,PAY-01-2,Regular production payroll,260700.00,Expense,,
+TX-0019,2025-01-31,2025-01,5010,OT-01,Approved production overtime payroll,8400.00,Expense,,DOC-PAY-01
+TX-0020,2025-01-31,2025-01,6000,EL-01-6000,Spot-price energy charge,35064.49,Expense,,DOC-ELEC-01
+TX-0021,2025-01-31,2025-01,6010,EL-01-6010,Variable electricity service charge,13860.00,Expense,,DOC-ELEC-01
+TX-0022,2025-01-31,2025-01,6020,EL-01-6020,Electricity subscription,450.00,Expense,,DOC-ELEC-01
+TX-0023,2025-01-10,2025-01,6100,SVC-01-1,Scheduled mechanical service,8470.00,Expense,,
+TX-0024,2025-01-24,2025-01,6100,SVC-01-2,Scheduled mechanical service,6930.00,Expense,,
+TX-0025,2025-01-31,2025-01,7000,ADM-01,Administration payroll,85000.00,Expense,,
+TX-0026,2025-01-12,2025-01,7010,IT-01,Office and IT services,9200.00,Expense,,
+TX-0027,2025-01-20,2025-01,7020,ADV-01,External accounting support,4800.00,Expense,,
+TX-0028,2025-02-07,2025-02,4000,ISS-02-1-1,"Inventory issue: cement consumption, batch period 1",192397.08,Expense,,
+TX-0029,2025-02-14,2025-02,4000,ISS-02-1-2,"Inventory issue: cement consumption, batch period 2",192502.33,Expense,,
+TX-0030,2025-02-21,2025-02,4000,ISS-02-1-3,"Inventory issue: cement consumption, batch period 3",174245.70,Expense,,
+TX-0031,2025-02-28,2025-02,4000,ISS-02-1-4,"Inventory issue: cement consumption, batch period 4",190374.89,Expense,,
+TX-0032,2025-02-07,2025-02,4010,ISS-02-2-1,"Inventory issue: aggregate consumption, batch period 1",91304.84,Expense,,
+TX-0033,2025-02-14,2025-02,4010,ISS-02-2-2,"Inventory issue: aggregate consumption, batch period 2",103356.93,Expense,,
+TX-0034,2025-02-21,2025-02,4010,ISS-02-2-3,"Inventory issue: aggregate consumption, batch period 3",109755.52,Expense,,
+TX-0035,2025-02-28,2025-02,4010,ISS-02-2-4,"Inventory issue: aggregate consumption, batch period 4",105982.71,Expense,,
+TX-0036,2025-02-07,2025-02,4020,ISS-02-3-1,"Inventory issue: reinforcement consumption, batch period 1",128139.63,Expense,,DOC-MAT-01
+TX-0037,2025-02-14,2025-02,4020,ISS-02-3-2,"Inventory issue: reinforcement consumption, batch period 2",144358.18,Expense,,DOC-MAT-01
+TX-0038,2025-02-21,2025-02,4020,ISS-02-3-3,"Inventory issue: reinforcement consumption, batch period 3",134428.90,Expense,,DOC-MAT-01
+TX-0039,2025-02-28,2025-02,4020,ISS-02-3-4,"Inventory issue: reinforcement consumption, batch period 4",137393.29,Expense,,DOC-MAT-01
+TX-0040,2025-02-07,2025-02,4030,ISS-02-4-1,"Inventory issue: admixture consumption, batch period 1",26666.38,Expense,,
+TX-0041,2025-02-14,2025-02,4030,ISS-02-4-2,"Inventory issue: admixture consumption, batch period 2",25452.24,Expense,,
+TX-0042,2025-02-21,2025-02,4030,ISS-02-4-3,"Inventory issue: admixture consumption, batch period 3",23299.78,Expense,,
+TX-0043,2025-02-28,2025-02,4030,ISS-02-4-4,"Inventory issue: admixture consumption, batch period 4",21781.60,Expense,,
+TX-0044,2025-02-24,2025-02,4000,CN-250224,Cement quality allowance allocated to consumed material,-4500.00,Credit note,TX-0028,DOC-CN-01
+TX-0045,2025-02-15,2025-02,5000,PAY-02-1,Regular production payroll,261600.00,Expense,,
+TX-0046,2025-02-28,2025-02,5000,PAY-02-2,Regular production payroll,261600.00,Expense,,
+TX-0047,2025-02-28,2025-02,5010,OT-02,Approved production overtime payroll,31500.00,Expense,,DOC-PAY-01
+TX-0048,2025-02-28,2025-02,6000,EL-02-6000,Spot-price energy charge,46171.52,Expense,,DOC-ELEC-01
+TX-0049,2025-02-28,2025-02,6010,EL-02-6010,Variable electricity service charge,16443.00,Expense,,DOC-ELEC-01
+TX-0050,2025-02-28,2025-02,6020,EL-02-6020,Electricity subscription,450.00,Expense,,DOC-ELEC-01
+TX-0051,2025-02-10,2025-02,6100,SVC-02-1,Scheduled mechanical service,8910.00,Expense,,
+TX-0052,2025-02-24,2025-02,6100,SVC-02-2,Scheduled mechanical service,7290.00,Expense,,
+TX-0053,2025-02-28,2025-02,7000,ADM-02,Administration payroll,85000.00,Expense,,
+TX-0054,2025-02-12,2025-02,7010,IT-02,Office and IT services,9400.00,Expense,,
+TX-0055,2025-02-20,2025-02,7020,ADV-02,External accounting support,5100.00,Expense,,
+TX-0056,2025-03-07,2025-03,4000,ISS-03-1-1,"Inventory issue: cement consumption, batch period 1",177562.31,Expense,,
+TX-0057,2025-03-14,2025-03,4000,ISS-03-1-2,"Inventory issue: cement consumption, batch period 2",156164.91,Expense,,
+TX-0058,2025-03-21,2025-03,4000,ISS-03-1-3,"Inventory issue: cement consumption, batch period 3",192013.55,Expense,,
+TX-0059,2025-03-31,2025-03,4000,ISS-03-1-4,"Inventory issue: cement consumption, batch period 4",165279.23,Expense,,
+TX-0060,2025-03-07,2025-03,4010,ISS-03-2-1,"Inventory issue: aggregate consumption, batch period 1",94631.07,Expense,,
+TX-0061,2025-03-14,2025-03,4010,ISS-03-2-2,"Inventory issue: aggregate consumption, batch period 2",84269.80,Expense,,
+TX-0062,2025-03-21,2025-03,4010,ISS-03-2-3,"Inventory issue: aggregate consumption, batch period 3",96197.11,Expense,,
+TX-0063,2025-03-31,2025-03,4010,ISS-03-2-4,"Inventory issue: aggregate consumption, batch period 4",103082.02,Expense,,
+TX-0064,2025-03-07,2025-03,4020,ISS-03-3-1,"Inventory issue: reinforcement consumption, batch period 1",112576.60,Expense,,
+TX-0065,2025-03-14,2025-03,4020,ISS-03-3-2,"Inventory issue: reinforcement consumption, batch period 2",131633.64,Expense,,
+TX-0066,2025-03-21,2025-03,4020,ISS-03-3-3,"Inventory issue: reinforcement consumption, batch period 3",135426.75,Expense,,
+TX-0067,2025-03-31,2025-03,4020,ISS-03-3-4,"Inventory issue: reinforcement consumption, batch period 4",117343.01,Expense,,
+TX-0068,2025-03-07,2025-03,4030,ISS-03-4-1,"Inventory issue: admixture consumption, batch period 1",23028.14,Expense,,
+TX-0069,2025-03-14,2025-03,4030,ISS-03-4-2,"Inventory issue: admixture consumption, batch period 2",26197.39,Expense,,
+TX-0070,2025-03-21,2025-03,4030,ISS-03-4-3,"Inventory issue: admixture consumption, batch period 3",20748.98,Expense,,
+TX-0071,2025-03-31,2025-03,4030,ISS-03-4-4,"Inventory issue: admixture consumption, batch period 4",21105.49,Expense,,
+TX-0072,2025-03-15,2025-03,5000,PAY-03-1,Regular production payroll,261300.00,Expense,,
+TX-0073,2025-03-31,2025-03,5000,PAY-03-2,Regular production payroll,261300.00,Expense,,
+TX-0074,2025-03-31,2025-03,5010,OT-03,Approved production overtime payroll,18200.00,Expense,,DOC-PAY-01
+TX-0075,2025-03-31,2025-03,6000,EL-03-6000,Spot-price energy charge,34164.83,Expense,,DOC-ELEC-01
+TX-0076,2025-03-31,2025-03,6010,EL-03-6010,Variable electricity service charge,17325.00,Expense,,DOC-ELEC-01
+TX-0077,2025-03-31,2025-03,6020,EL-03-6020,Electricity subscription,450.00,Expense,,DOC-ELEC-01
+TX-0078,2025-03-10,2025-03,6100,SVC-03-1,Scheduled mechanical service,8690.00,Expense,,
+TX-0079,2025-03-24,2025-03,6100,SVC-03-2,Scheduled mechanical service,7110.00,Expense,,
+TX-0080,2025-03-13,2025-03,6110,REP-250313,Hydraulic pump replacement and emergency labour,38400.00,Expense,,DOC-REP-01
+TX-0081,2025-03-31,2025-03,7000,ADM-03,Administration payroll,85800.00,Expense,,
+TX-0082,2025-03-12,2025-03,7010,IT-03,Office and IT services,15400.00,Expense,,DOC-IT-01
+TX-0083,2025-03-20,2025-03,7020,ADV-03,External accounting support,5000.00,Expense,,

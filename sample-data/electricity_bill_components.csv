@@ -1,0 +1,10 @@
+﻿month,invoice_reference,account_code,component,quantity_kwh,amount_dkk,support_document_id
+2025-01,EL-01,6000,Spot-price energy charge,44000,35064.49,DOC-ELEC-01
+2025-01,EL-01,6010,Variable electricity service charge,44000,13860.00,DOC-ELEC-01
+2025-01,EL-01,6020,Electricity subscription,,450,DOC-ELEC-01
+2025-02,EL-02,6000,Spot-price energy charge,52200,46171.52,DOC-ELEC-01
+2025-02,EL-02,6010,Variable electricity service charge,52200,16443.00,DOC-ELEC-01
+2025-02,EL-02,6020,Electricity subscription,,450,DOC-ELEC-01
+2025-03,EL-03,6000,Spot-price energy charge,55000,34164.83,DOC-ELEC-01
+2025-03,EL-03,6010,Variable electricity service charge,55000,17325.00,DOC-ELEC-01
+2025-03,EL-03,6020,Electricity subscription,,450,DOC-ELEC-01

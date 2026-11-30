@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nordic-concrete-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: DATA_MODE
+        value: google
+      - key: PRICE_MODE
+        value: live
+      - key: GOOGLE_SHEET_ID
+        value: 1xBpHumZ2TdA4W5Inz78SzZ0bbbR6WNtTMCaDlZLZ_cU
+      - key: GOOGLE_CREDENTIALS_FILE
+        value: /etc/secrets/google-service-account.json

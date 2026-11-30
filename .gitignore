@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*service-account*.json
+*credentials*.json
+secrets/
+*.pem
+*.key
+.cache/
+coverage/

@@ -1,0 +1,6 @@
+﻿note_id,note_date,month,topic,document_id,observation
+NOTE-01,2025-01-31,2025-01,Operations,DOC-OPS-01,Normal scheduled production. No major unplanned shutdown recorded. This does not establish that every cost met budget.
+NOTE-02,2025-02-28,2025-02,Production schedule,DOC-OPS-01,An additional customer order was completed using extended weekday shifts. Check daily production and overtime records for scale.
+NOTE-03,2025-03-13,2025-03,Repair,DOC-REP-01,Hydraulic pump failure on 12 March required emergency replacement. Repair cost supported by the supplied service extract.
+NOTE-04,2025-03-31,2025-03,Electricity investigation,DOC-OPS-01,Utilities reviewer requested investigation of overnight load during 10-21 March. Only a main meter is available; the specific equipment and cause are not established.
+NOTE-05,2025-03-31,2025-03,Office and IT,DOC-IT-01,The March IT charge requires clarification. No itemised invoice or approved explanation was available at the reporting cutoff.

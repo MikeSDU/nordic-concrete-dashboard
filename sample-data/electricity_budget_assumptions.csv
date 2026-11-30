@@ -1,0 +1,4 @@
+﻿month,price_area,budget_kwh_per_m3,budget_spot_dkk_per_kwh,variable_service_dkk_per_kwh,fixed_subscription_dkk,source_document_id
+2025-01,DK1,24,0.78,0.315,450,DOC-BUD-01
+2025-02,DK1,24,0.78,0.315,450,DOC-BUD-01
+2025-03,DK1,24,0.75,0.315,450,DOC-BUD-01

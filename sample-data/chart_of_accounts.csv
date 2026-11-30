@@ -1,0 +1,15 @@
+﻿account_code,account_name,category,cost_behavior,reference_unit
+4000,Cement consumption,Materials,variable,kg
+4010,Aggregate consumption,Materials,variable,tonne
+4020,Reinforcement consumption,Materials,variable,kg
+4030,Admixture consumption,Materials,variable,litre
+5000,Production wages - regular,Production wages,fixed within current staffing,month
+5010,Production wages - overtime,Production wages,activity dependent,hour
+6000,Electricity - spot energy,Electricity,consumption and price dependent,kWh
+6010,Electricity - variable service charge,Electricity,variable,kWh
+6020,Electricity - fixed subscription,Electricity,fixed,month
+6100,Planned maintenance,Maintenance,planned,service
+6110,Unplanned repairs,Maintenance,event dependent,repair
+7000,Administration salaries,Administration,fixed,month
+7010,Office and IT,Administration,mixed,month
+7020,External advice,Administration,event dependent,service
